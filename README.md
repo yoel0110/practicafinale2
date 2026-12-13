@@ -123,6 +123,37 @@ curl https://TU-APP.onrender.com/health
 # {"status":"ok","uptime":...}
 ```
 
+## 6. Solucion de problemas
+
+### `Username and password required` en el login de Docker Hub
+
+Los secrets `DOCKERHUB_USERNAME` y `DOCKERHUB_TOKEN` no existen o estan vacios.
+Configuralos en *Settings → Secrets and variables → Actions*.
+
+### `401 Unauthorized: access token has insufficient scopes`
+
+El token de Docker Hub es de solo lectura. Crea un **Personal access token** con
+permisos **Read & Write** y actualiza el secret:
+
+```bash
+gh secret set DOCKERHUB_TOKEN
+```
+
+### El job `deploy` falla con `Falta el secret RENDER_DEPLOY_HOOK_URL`
+
+El pipeline publica la imagen pero no puede avisar a Render. Copia la
+**Deploy Hook URL** del servicio (Settings → Deploy Hook) y guardala:
+
+```bash
+gh secret set RENDER_DEPLOY_HOOK_URL
+```
+
+### La imagen se publica pero Render sigue mostrando la version anterior
+
+Render solo descarga la imagen `:latest` cuando recibe el deploy hook. Verifica
+que el hook sea del servicio correcto y que el servicio use la imagen
+`docker.io/yoel0110/practicafinale2:latest`.
+
 ## Notas
 
 - El `Dockerfile` usa build multi-stage, `npm ci --omit=dev`, usuario `node` (no root) y un `HEALTHCHECK`.
