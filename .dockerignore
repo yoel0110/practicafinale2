@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log*
+coverage
+.git
+.gitignore
+.github
+README.md
+tests
+Dockerfile
+.dockerignore
+render.yaml

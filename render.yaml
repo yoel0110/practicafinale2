@@ -1,0 +1,15 @@
+# Blueprint de Render.
+# Despliega la imagen publicada en Docker Hub (no compila desde el repo).
+# El pipeline de GitHub Actions dispara el deploy hook despues del push.
+services:
+  - type: web
+    name: practicafinale2
+    runtime: image
+    image:
+      url: docker.io/yoel0110/practicafinale2:latest
+    plan: free
+    region: oregon
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
