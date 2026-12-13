@@ -71,7 +71,7 @@ En GitHub → **Settings → Secrets and variables → Actions**:
 
 | Tipo     | Nombre                    | Valor                                                        |
 |----------|---------------------------|--------------------------------------------------------------|
-| Secret   | `DOCKERHUB_USERNAME`      | Tu usuario de Docker Hub (`yoel0110`)                        |
+| Secret   | `DOCKERHUB_USERNAME`      | Tu usuario de Docker Hub (`yoel4devs`)                        |
 | Secret   | `DOCKERHUB_TOKEN`         | Access Token de Docker Hub (no tu contrasena)                |
 | Secret   | `RENDER_DEPLOY_HOOK_URL`  | URL del deploy hook del servicio en Render                   |
 | Variable | `PRODUCTION_URL`          | URL publica de la app, ej. `https://practicafinale2.onrender.com` |
@@ -97,7 +97,7 @@ services:
     name: practicafinale2
     runtime: image
     image:
-      url: docker.io/yoel0110/practicafinale2:latest
+      url: docker.io/yoel4devs/practicafinale2:latest
     plan: free
     healthCheckPath: /health
 ```
@@ -105,7 +105,7 @@ services:
 Pasos:
 
 1. Subir este repositorio a GitHub.
-2. En Render: **New → Blueprint** y seleccionar el repositorio (o crear manualmente un **Web Service → Deploy an existing image** con `docker.io/yoel0110/practicafinale2:latest`).
+2. En Render: **New → Blueprint** y seleccionar el repositorio (o crear manualmente un **Web Service → Deploy an existing image** con `docker.io/yoel4devs/practicafinale2:latest`).
 3. Copiar la Deploy Hook URL y configurarla en GitHub (ver tabla anterior).
 4. Hacer push a `main`: el pipeline prueba, publica la imagen y dispara el deploy.
 
@@ -152,7 +152,7 @@ gh secret set RENDER_DEPLOY_HOOK_URL
 
 Render solo descarga la imagen `:latest` cuando recibe el deploy hook. Verifica
 que el hook sea del servicio correcto y que el servicio use la imagen
-`docker.io/yoel0110/practicafinale2:latest`.
+`docker.io/yoel4devs/practicafinale2:latest`.
 
 ## Notas
 

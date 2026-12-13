@@ -6,7 +6,7 @@ services:
     name: practicafinale2
     runtime: image
     image:
-      url: docker.io/yoel0110/practicafinale2:latest
+      url: docker.io/yoel4devs/practicafinale2:latest
     plan: free
     region: oregon
     healthCheckPath: /health
