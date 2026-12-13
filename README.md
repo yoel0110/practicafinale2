@@ -11,6 +11,10 @@ push a main
    └─ 4. Deploy en produccion (Render) + smoke test
 ```
 
+**Aplicacion en produccion:** https://practicafinale2-latest.onrender.com
+
+**Imagen en Docker Hub:** https://hub.docker.com/r/yoel4devs/practicafinale2
+
 ## Estructura
 
 ```
@@ -74,7 +78,7 @@ En GitHub → **Settings → Secrets and variables → Actions**:
 | Secret   | `DOCKERHUB_USERNAME`      | Tu usuario de Docker Hub (`yoel4devs`)                        |
 | Secret   | `DOCKERHUB_TOKEN`         | Access Token de Docker Hub (no tu contrasena)                |
 | Secret   | `RENDER_DEPLOY_HOOK_URL`  | URL del deploy hook del servicio en Render                   |
-| Variable | `PRODUCTION_URL`          | URL publica de la app, ej. `https://practicafinale2.onrender.com` |
+| Variable | `PRODUCTION_URL`          | URL publica de la app (`https://practicafinale2-latest.onrender.com`) |
 
 ### Crear el token de Docker Hub
 
